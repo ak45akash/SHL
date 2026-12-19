@@ -2,6 +2,8 @@
 
 Laravel storefront, admin, and `/api/v1` for Shri Harbans Lal Saraf Jewellers, Kathua. The public site is Blade, Tailwind CSS, Alpine.js, GSAP, and Swiper. Business figures (rates, tax, making, wastage, shipping, kitty benefits, payment switches) live in the database, not in code.
 
+A map of routes, services, models, pricing, and seed data is in [`docs/INDEX.md`](docs/INDEX.md).
+
 ## Local setup
 
 Requirements: PHP 8.3+, Composer, Node.js (build machine only), and SQLite or MySQL.

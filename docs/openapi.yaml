@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: Shri Harbans Lal Saraf Jewellers API
+  version: 1.0.0
+  description: Versioned JSON API at /api/v1. Authenticate with a Sanctum bearer token. Public responses never include CAD paths, staff notes, or internal costs.
+servers:
+  - url: /api/v1
+paths:
+  /auth/register:
+    post:
+      summary: Register and receive a token
+  /auth/login:
+    post:
+      summary: Login and receive a token
+  /auth/logout:
+    post:
+      security: [{ bearer: [] }]
+  /auth/user:
+    get:
+      security: [{ bearer: [] }]
+    put:
+      summary: Update profile
+      security: [{ bearer: [] }]
+  /products:
+    get:
+      summary: Paginated public catalogue
+  /products/{slug}:
+    get:
+      summary: Product detail and price estimate
+  /rates:
+    get:
+      summary: Current gold and silver rates
+  /calculator:
+    post:
+      summary: Estimate a price with the same service as the website
+  /cart:
+    get:
+      security: [{ bearer: [] }]
+    post:
+      summary: Add a product, option, quantity, and customization
+      security: [{ bearer: [] }]
+  /cart/{item}:
+    patch:
+      summary: Change quantity
+      security: [{ bearer: [] }]
+    delete:
+      security: [{ bearer: [] }]
+  /notifications/preferences:
+    put:
+      security: [{ bearer: [] }]
+  /payments/{payment}:
+    get:
+      summary: Payment status for the signed-in customer
+      security: [{ bearer: [] }]
+  /checkout:
+    post:
+      security: [{ bearer: [] }]
+  /orders:
+    get:
+      security: [{ bearer: [] }]
+  /wallet:
+    get:
+      security: [{ bearer: [] }]
+  /kitty/plans:
+    get:
+      summary: Active kitty plans and configured benefits
+  /payments/webhook/{provider}:
+    post:
+      summary: Idempotent webhook. Requires X-Webhook-Secret to match the setting.
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer

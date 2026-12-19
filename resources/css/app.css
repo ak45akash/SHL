@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --color-ivory: #f7f1e8;
+    --color-ivory-deep: #efe4d4;
+    --color-paper: #fffdf9;
+    --color-ink: #241c19;
+    --color-muted: #6e645c;
+    --color-line: #e6d8c4;
+    --color-gold: #a6843d;
+    --color-gold-bright: #d4bc7d;
+    --color-gold-deep: #6e5524;
+    --color-maroon: #6d2432;
+    --color-maroon-deep: #4a1520;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { background: var(--color-ivory); color: var(--color-ink); }
+    :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 3px; }
+    ::selection { background: #ead3a4; }
+}
+
+@layer components {
+    .container-page { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; }
+    .eyebrow { letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.72rem; color: var(--color-gold-deep); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.55rem 1.2rem; font-size: 0.92rem; letter-spacing: 0.04em; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+    .btn-primary { background: var(--color-maroon); color: #fffaf6; }
+    .btn-primary:hover { background: var(--color-maroon-deep); }
+    .btn-gold { background: transparent; color: var(--color-ink); border: 1px solid var(--color-gold); }
+    .btn-gold:hover { background: #f3e7d1; }
+    .field { width: 100%; border: 1px solid var(--color-line); background: var(--color-paper); padding: 0.7rem 0.8rem; }
+    .card { background: var(--color-paper); border: 1px solid var(--color-line); }
+    .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .card-media img { transition: transform .6s ease; }
+    .card:hover .card-media img { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
